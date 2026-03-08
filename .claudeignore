@@ -1,0 +1,87 @@
+# .claudeignore — Claude never reads these paths
+# ════════════════════════════════════════════════
+# Add everything that is not source code.
+# This is your single biggest quick win for token reduction.
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+.nuxt/
+out/
+.output/
+storybook-static/
+
+# Generated files
+prisma/migrations/
+*.generated.ts
+*.generated.js
+__generated__/
+generated/
+
+# Test artifacts
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+__snapshots__/
+__fixtures__/large/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+
+# Cache
+.cache/
+.eslintcache
+.tsbuildinfo
+*.tsbuildinfo
+.parcel-cache/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json
+*.swp
+*.swo
+
+# Assets (large binaries)
+public/assets/
+public/images/
+static/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.woff
+*.woff2
+*.ttf
+*.eot
+
+# Lock files (useful for humans, waste for Claude)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Infrastructure / config
+terraform/
+.terraform/
+kubernetes/
+helm/
+docker-compose*.yml
+Dockerfile*
