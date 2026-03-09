@@ -1,0 +1,94 @@
+{
+  // ~/.claude/settings.json — Personal Global Claude Code Settings
+  // ═══════════════════════════════════════════════════════════════
+  // This file controls Claude Code behavior globally across ALL sessions.
+  // Hooks load from your personal ~/.claude/hooks/ directory.
+  // ═══════════════════════════════════════════════════════════════
+
+  // Use Sonnet for all work — 5x cheaper than Opus, same quality with good prompting
+  "model": "claude-sonnet-4-6",
+
+  "hooks": {
+    // PRE-TOOL: Fires before every file read/write/bash command
+    // Job: block out-of-scope reads, block dangerous commands, log everything
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/pre_tool_use.py"
+          }
+        ]
+      }
+    ],
+
+    // POST-TOOL: Fires after every write/edit
+    // Job: run lint + typecheck inline, report errors back to Claude immediately
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/post_tool_use.py"
+          }
+        ]
+      }
+    ],
+
+    // PRE-COMPACT: Fires before conversation compaction
+    // Job: inject task state snapshot so Claude remembers context after compaction
+    "PreCompact": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/pre_compact.py"
+          }
+        ]
+      }
+    ]
+  },
+
+  // ENVIRONMENT: Default env vars (override at session start)
+  "env": {
+    "ACTIVE_SPEC": "",
+    "TASKS_JSON": ".claude/tasks.json",
+    "CLAUDE_LOG": "~/.claude/logs/session.log"
+  },
+
+  // PERMISSIONS: Pre-approved safe commands + denied dangerous ones
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc*)",
+      "Bash(npx eslint*)",
+      "Bash(npx vitest*)",
+      "Bash(npx prettier*)",
+      "Bash(git diff*)",
+      "Bash(git status*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(cat*)",
+      "Bash(ls*)",
+      "Bash(find*)",
+      "Bash(grep*)",
+      "Bash(echo*)",
+      "Bash(python3 -m py_compile*)",
+      "Bash(python3 -m pytest*)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git push --force*)",
+      "Bash(npm publish*)",
+      "Bash(yarn publish*)",
+      "Bash(rm -rf /*)",
+      "Bash(curl*|*bash*)",
+      "Bash(wget*|*sh*)",
+      "Bash(sudo rm*)",
+      "Bash(DROP TABLE*)",
+      "Bash(DELETE FROM*)"
+    ]
+  }
+}

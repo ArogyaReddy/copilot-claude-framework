@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GUIDE.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="the-complete-claude-code-guide">The Complete Claude Code Guide</h1>
+<h3 id="%22a-father-explaining-to-his-sixth-grader%22"><em>&quot;A Father Explaining to His Sixth Grader&quot;</em></h3>
+<h4 id="everything-you-need--concepts-rules-use-cases-and-the-two-laws">Everything You Need — Concepts, Rules, Use Cases, and the Two Laws</h4>
+<hr>
+<h2 id="before-anything-else--the-two-laws">BEFORE ANYTHING ELSE — The Two Laws</h2>
+<p>Everything in this guide serves these two outcomes and respects these two constraints. Tattoo them in your mind:</p>
+<pre class="hljs"><code><div>╔══════════════════════════════════════════════════════════╗
+║  TWO OUTCOMES (what you want)                           ║
+║  1. Best quality output from Claude                     ║
+║  2. Get the maximum useful work done                    ║
+╠══════════════════════════════════════════════════════════╣
+║  TWO CONSTRAINTS (what you must protect)                ║
+║  1. Use as few tokens as possible                       ║
+║  2. Spend as little money as possible                   ║
+╚══════════════════════════════════════════════════════════╝
+</div></code></pre>
+<p>Every decision in this guide — what to use, what to avoid, when to do what — is made by asking:
+<em>&quot;Does this give me better output without costing more tokens or money?&quot;</em></p>
+<hr>
+<h2 id="part-1--the-simple-analogy-read-this-first">PART 1 — The Simple Analogy (Read This First)</h2>
+<p>Imagine Claude is a <strong>very smart contractor</strong> you hire to build a house (your software feature).</p>
+<table>
+<thead>
+<tr>
+<th>Real World</th>
+<th>Claude World</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The blueprint (house plan)</td>
+<td>Your <strong>Spec</strong> (feature-spec.md)</td>
+</tr>
+<tr>
+<td>The contractor's brain</td>
+<td>Claude's <strong>context window</strong> (tokens)</td>
+</tr>
+<tr>
+<td>The contractor's handbook</td>
+<td><strong>CLAUDE.md</strong> (global rules)</td>
+</tr>
+<tr>
+<td>Specialized trade guides</td>
+<td><strong>Skills files</strong> (.claude/skills/)</td>
+</tr>
+<tr>
+<td>Safety inspector</td>
+<td><strong>Hooks</strong> (.claude/hooks/)</td>
+</tr>
+<tr>
+<td>Project manager</td>
+<td><strong>Workflow</strong> (workflow.py)</td>
+</tr>
+<tr>
+<td>Sub-contractors</td>
+<td><strong>Agents</strong></td>
+</tr>
+<tr>
+<td>Walkie-talkie commands</td>
+<td><strong>Slash commands</strong> (/compact, /clear)</td>
+</tr>
+<tr>
+<td>No-go zones on the blueprint</td>
+<td><strong>.claudeignore</strong></td>
+</tr>
+<tr>
+<td>Room-by-room scope</td>
+<td><strong>ACTIVE_SPEC</strong> (Files In Scope)</td>
+</tr>
+</tbody>
+</table>
+<p>Now here is the most important thing to understand about your contractor:</p>
+<blockquote>
+<p><strong>Your contractor has a brain that can only hold a certain amount of information at one time.</strong>
+Every piece of paper you hand him costs money and fills his brain.
+When his brain is full, he starts forgetting earlier things.
+Your job is to give him ONLY what he needs — nothing more.</p>
+</blockquote>
+<p>That is the entire philosophy of this framework in one paragraph.</p>
+<hr>
+<h2 id="part-2--every-concept-explained-simply">PART 2 — Every Concept Explained Simply</h2>
+<hr>
+<h3 id="%F0%9F%93%84-concept-1-the-spec-specsfeature-specmd">📄 CONCEPT 1: The Spec (<code>specs/feature-spec.md</code>)</h3>
+<p><strong>What is it?</strong>
+The blueprint. A written document that describes exactly what you want built, which files to touch,
+and what &quot;done&quot; looks like.</p>
+<p><strong>Why does it exist?</strong>
+Without a spec, Claude explores freely — reading files it doesn't need, making assumptions,
+going in wrong directions. Every wrong direction = wasted tokens = wasted money.</p>
+<p><strong>The simple rule:</strong> Write the spec before you open Claude. Never open Claude without one.</p>
+<p><strong>What a spec contains:</strong></p>
+<pre class="hljs"><code><div>## Goal                  → What are we building and why? (1 paragraph)
+## Files In Scope        → EXACT list of files Claude may touch
+## Files Out of Scope    → Exact list Claude must never touch
+## Acceptance Criteria   → Numbered list of what &quot;done&quot; means
+## Technical Constraints → Hard rules (e.g. &quot;use existing Redis client&quot;)
+## Skill Files to Load   → Which skill files Claude should read first
+</div></code></pre>
+<p><strong>Token impact:</strong> 🟢 SAVES tokens — prevents Claude from exploring things it shouldn't.</p>
+<p><strong>Real use case:</strong>
+You want to add a &quot;forgot password&quot; feature. You write a spec listing exactly:</p>
+<ul>
+<li><code>src/auth/passwordReset.ts</code></li>
+<li><code>src/routes/auth.ts</code></li>
+<li><code>tests/auth/passwordReset.test.ts</code></li>
+</ul>
+<p>Claude never reads your payment service, your user profile module, or anything else.
+That saves 15,000–30,000 tokens per session.</p>
+<hr>
+<h3 id="%F0%9F%93%98-concept-2-claudemd-global-rules-file">📘 CONCEPT 2: CLAUDE.md (Global Rules File)</h3>
+<p><strong>What is it?</strong>
+A text file at your project root that Claude reads automatically at the start of every session.
+It is the contractor's handbook — it tells Claude your tech stack, your naming conventions,
+your forbidden operations, and where to find skill files.</p>
+<p><strong>Why does it exist?</strong>
+Without it, Claude starts every session not knowing your rules. It might use <code>console.log</code>
+instead of your logger, use <code>any</code> type in TypeScript, or derive patterns by reading your
+entire codebase. That exploration = thousands of wasted tokens.</p>
+<p><strong>The simple rule:</strong> Keep it under 3,000 tokens. Be precise. No fluff.</p>
+<p><strong>What it contains:</strong></p>
+<pre class="hljs"><code><div>- Tech stack (Node 20, TypeScript 5, PostgreSQL, etc.)
+- Naming conventions (kebab-case files, PascalCase components)
+- Forbidden operations (never use console.log, never use `any`)
+- Where skills are located
+- Before-you-code checklist
+- Required patterns (always use auth middleware, always wrap async)
+</div></code></pre>
+<p><strong>Token impact:</strong> 🟢 SAVES tokens — replaces codebase exploration with a compact reference.</p>
+<p><strong>Real use case:</strong>
+Without CLAUDE.md, Claude reads 8 existing route files to understand your pattern before
+writing a new one. That's 12,000 tokens. With CLAUDE.md pointing to
+<code>skills/patterns/api-endpoint.md</code>, Claude reads one 2,000-token file.
+Saves 10,000 tokens every single time.</p>
+<hr>
+<h3 id="%F0%9F%93%97-concept-3-skills-files-claudeskills">📗 CONCEPT 3: Skills Files (<code>.claude/skills/</code>)</h3>
+<p><strong>What are they?</strong>
+Small reference documents that teach Claude your specific patterns and standards —
+without Claude having to read your actual source code to figure them out.</p>
+<p>Think of it like this: instead of showing your new employee 50 past projects to learn
+the style, you hand them a 2-page style guide. Same result. Much faster.</p>
+<p><strong>Two types of skill files:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Folder</th>
+<th>What It Contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Patterns</strong></td>
+<td><code>skills/patterns/</code></td>
+<td>Code templates — API endpoint, React component, background job</td>
+</tr>
+<tr>
+<td><strong>Standards</strong></td>
+<td><code>skills/standards/</code></td>
+<td>Rules — error handling, security, testing conventions, Sonnet prompting</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The skill files in this framework:</strong></p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What It Teaches Claude</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>patterns/api-endpoint.md</code></td>
+<td>Exact structure: routes → controller → service → schema</td>
+</tr>
+<tr>
+<td><code>patterns/react-component.md</code></td>
+<td>Component structure, prop types, state patterns</td>
+</tr>
+<tr>
+<td><code>patterns/background-job.md</code></td>
+<td>Worker/queue pattern</td>
+</tr>
+<tr>
+<td><code>standards/error-handling.md</code></td>
+<td>How to throw errors, AppError class, what to log vs return</td>
+</tr>
+<tr>
+<td><code>standards/security.md</code></td>
+<td>Auth middleware, input validation, sensitive data rules</td>
+</tr>
+<tr>
+<td><code>standards/testing.md</code></td>
+<td>Test structure, unit vs integration, mock patterns</td>
+</tr>
+<tr>
+<td><code>standards/sonnet-prompting.md</code></td>
+<td>How to prompt Sonnet to get Opus-level quality</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Token impact:</strong> 🟢 SAVES tokens — each skill file is ~1,500 tokens. Without it, Claude
+reads 10–20 source files (~15,000 tokens) to derive the same pattern.</p>
+<p><strong>When to use:</strong>
+Reference skill files in your spec under <code>## Skill Files to Load</code>.
+Claude reads them before writing code.</p>
+<p><strong>Real use case:</strong>
+You ask Claude to create a new API endpoint. Without <code>api-endpoint.md</code>, Claude reads your
+existing routes, controllers, services — maybe 8 files — to understand your pattern.
+With the skill file, it reads one document and starts coding correctly from line 1.</p>
+<hr>
+<h3 id="%F0%9F%AA%9D-concept-4-hooks-claudehooks">🪝 CONCEPT 4: Hooks (<code>.claude/hooks/</code>)</h3>
+<p><strong>What are they?</strong>
+Python scripts that run automatically at specific moments during a Claude Code session —
+like security guards at specific checkpoints.</p>
+<p><strong>The key insight:</strong> Hooks run on <strong>your machine</strong>, not inside Claude.
+They cost near-zero tokens. They save thousands.</p>
+<p><strong>The 3 hooks and what they guard:</strong></p>
+<hr>
+<h4 id="hook-a-pretoolusepy--the-gatekeeper">Hook A: <code>pre_tool_use.py</code> — The Gatekeeper</h4>
+<p><strong>Fires:</strong> Before every file read, file write, or bash command Claude attempts
+<strong>Job:</strong> Block out-of-scope reads and dangerous commands</p>
+<pre class="hljs"><code><div>Claude: &quot;I'll read libs/core/cryptoUtils.ts to understand the pattern&quot;
+Hook:   &quot;BLOCKED — that file is Out of Scope in your spec&quot;
+Claude: &quot;OK, I'll work from the skill file instead&quot;
+Tokens saved: ~3,000 (one file read blocked)
+</div></code></pre>
+<p>Also blocks dangerous bash commands:</p>
+<ul>
+<li><code>rm -rf /</code>         → blocked</li>
+<li><code>curl ... | bash</code>  → blocked</li>
+<li><code>git push --force</code> → blocked</li>
+<li><code>DROP TABLE</code>       → blocked</li>
+</ul>
+<p><strong>Token impact:</strong> 🟢 SAVES 10,000–30,000 tokens per session — the single biggest saver.</p>
+<hr>
+<h4 id="hook-b-posttoolusepy--the-inline-inspector">Hook B: <code>post_tool_use.py</code> — The Inline Inspector</h4>
+<p><strong>Fires:</strong> After every file Claude writes or edits
+<strong>Job:</strong> Run lint + type check immediately, show errors to Claude in the same session</p>
+<pre class="hljs"><code><div>WITHOUT hook:
+  Session 1: Claude writes tokenService.ts with 3 TypeScript errors
+  Session 1 ends
+  Session 2: You start new session, Claude reloads everything, fixes errors
+  Cost: 1 extra full session = ~$0.15–0.50
+
+WITH hook:
+  Claude writes tokenService.ts
+  Hook runs tsc + eslint instantly
+  Claude sees 3 errors, fixes them NOW, in this session
+  Cost: ~200 extra tokens
+</div></code></pre>
+<p><strong>Token impact:</strong> 🟢 SAVES 1 full session per file with errors — no &quot;fix it later&quot; sessions.</p>
+<hr>
+<h4 id="hook-c-precompactpy--the-memory-saver">Hook C: <code>pre_compact.py</code> — The Memory Saver</h4>
+<p><strong>Fires:</strong> Just before Claude compacts (summarizes) the conversation
+<strong>Job:</strong> Inject a snapshot of current task state so Claude remembers what it was doing</p>
+<pre class="hljs"><code><div>WITHOUT hook:
+  Context gets full → compaction happens → Claude forgets:
+    - Which task it was on
+    - Which files it already modified
+    - Which acceptance criteria are done
+  Claude spends 8,000 tokens re-deriving this state
+
+WITH hook:
+  Compaction happens → hook injects:
+    &quot;You were on Task T003, implementing tokenService.ts,
+     criteria 1 and 2 are done, criteria 3 is pending&quot;
+  Claude continues from exactly where it left off
+  Cost: ~300 tokens for the snapshot
+</div></code></pre>
+<p><strong>Token impact:</strong> 🟢 SAVES 5,000–10,000 tokens per compaction event.</p>
+<hr>
+<h3 id="%E2%9A%99%EF%B8%8F-concept-5-workflow--the-6-phase-pipeline-claudeworkflowpy">⚙️ CONCEPT 5: Workflow — The 6-Phase Pipeline (<code>.claude/workflow.py</code>)</h3>
+<p><strong>What is it?</strong>
+A Python script that orchestrates your entire feature development as 6 small, focused
+sessions — instead of one giant expensive session.</p>
+<p><strong>Why does it exist?</strong>
+The #1 most expensive mistake in Claude Code is: one giant session that tries to plan,
+scaffold, implement, test, and verify all at once. That session:</p>
+<ul>
+<li>Gets very long (high tokens)</li>
+<li>Quality degrades as context fills</li>
+<li>One mistake early means everything after is wrong</li>
+</ul>
+<p><strong>The 6 phases:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Who Does It</th>
+<th>What Happens</th>
+<th>Token Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 — Spec Parse</strong></td>
+<td>Claude (Sonnet)</td>
+<td>Reads your spec → outputs <code>tasks.json</code></td>
+<td>Low — only reads spec</td>
+</tr>
+<tr>
+<td><strong>2 — Human Gate</strong></td>
+<td><strong>YOU</strong></td>
+<td>Review and approve <code>tasks.json</code> before any code is written</td>
+<td>Zero — no Claude</td>
+</tr>
+<tr>
+<td><strong>3 — Scaffold</strong></td>
+<td>Claude (Sonnet)</td>
+<td>Creates empty file structures, imports, type signatures — no logic</td>
+<td>Low — creates stubs</td>
+</tr>
+<tr>
+<td><strong>4 — Implement</strong></td>
+<td>Claude (Sonnet)</td>
+<td>Implements each task in <code>tasks.json</code> one by one</td>
+<td>Medium — focused scope</td>
+</tr>
+<tr>
+<td><strong>5 — Test Gen</strong></td>
+<td>Claude (Sonnet)</td>
+<td>Writes tests against your acceptance criteria</td>
+<td>Medium — reads impl</td>
+</tr>
+<tr>
+<td><strong>6 — Verify</strong></td>
+<td>Claude (Sonnet)</td>
+<td>Checks implementation against original spec</td>
+<td>Low — reads spec + output</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why this saves money:</strong></p>
+<pre class="hljs"><code><div>One giant session:
+  Load context:    15,000 tokens
+  Plan:             8,000 tokens
+  Scaffold:        12,000 tokens
+  Implement:       35,000 tokens  (context degrading)
+  Test:            20,000 tokens  (context very full)
+  Verify:          15,000 tokens
+  ─────────────────────────────
+  TOTAL:          ~105,000 tokens  ← expensive, quality drops near end
+
+6 focused sessions:
+  Phase 1:          5,000 tokens
+  Phase 3:          4,000 tokens
+  Phase 4:         12,000 tokens  (fresh, full quality)
+  Phase 5:          8,000 tokens  (fresh)
+  Phase 6:          4,000 tokens  (fresh)
+  ─────────────────────────────
+  TOTAL:           ~33,000 tokens  ← 3x cheaper, consistent quality
+</div></code></pre>
+<p><strong>How to run it:</strong></p>
+<pre class="hljs"><code><div>python3 .claude/workflow.py --spec specs/feature-forgot-password.md
+</div></code></pre>
+<hr>
+<h3 id="%F0%9F%A4%96-concept-6-agents-sub-agents">🤖 CONCEPT 6: Agents (Sub-Agents)</h3>
+<p><strong>What are they?</strong>
+When Claude spawns a second, independent Claude session to handle a sub-task.
+The parent session waits, the child session does its work, returns a result.</p>
+<p><strong>Why are they expensive?</strong>
+Every agent spawned starts a brand-new context. It reloads CLAUDE.md, re-reads skill files,
+re-reads source files — from zero. That setup overhead is ~15,000–25,000 tokens per agent,
+before it does any actual work.</p>
+<pre class="hljs"><code><div>Parent session
+    ↓ spawns agent
+        Agent starts:
+          reload CLAUDE.md       = +2,000 tokens
+          reload skill files     = +4,000 tokens
+          read source files      = +10,000 tokens
+          do actual work         = +5,000 tokens
+          return result          = +2,000 tokens
+        Sub-total per agent:    ~23,000 tokens overhead
+    ↓ parent reads result        = +2,000 tokens
+</div></code></pre>
+<p><strong>When agents ARE worth using:</strong></p>
+<ul>
+<li>✅ Tasks that are truly parallel and truly independent</li>
+<li>✅ The actual work per agent is large (&gt;50,000 tokens of work)</li>
+<li>✅ You need different specializations simultaneously (e.g. security audit + implementation)</li>
+</ul>
+<p><strong>When agents are NOT worth using (avoid these):</strong></p>
+<ul>
+<li>❌ Sequential tasks — agent 2 needs agent 1's output → use phases instead</li>
+<li>❌ Small tasks — overhead is bigger than the work itself</li>
+<li>❌ When the same session can do the work — don't spawn for no reason</li>
+<li>❌ Breaking a single feature into sub-tasks — use the 6-phase pipeline instead</li>
+</ul>
+<p><strong>Real use case where agents MAKE SENSE:</strong>
+You are building a new payment feature and need simultaneously:</p>
+<ul>
+<li>A security audit of existing auth code (specialized security agent)</li>
+<li>New payment service implementation (implementation agent)
+These are truly parallel, each is large, each is independent. Agents justified.</li>
+</ul>
+<p><strong>Real use case where agents WASTE MONEY:</strong>
+You want Claude to plan, then code, then test. These are sequential.
+One depends on the previous. Use phases, not agents.
+Using agents here wastes 46,000 tokens on overhead for zero benefit.</p>
+<hr>
+<h3 id="%E2%8C%A8%EF%B8%8F-concept-7-slash-commands">⌨️ CONCEPT 7: Slash Commands</h3>
+<p><strong>What are they?</strong>
+Commands you type directly inside a Claude Code session to control its behavior.</p>
+<p><strong>The most important ones for saving tokens and cost:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What It Does</th>
+<th>When To Use</th>
+<th>Token Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/compact</code></td>
+<td>Summarizes conversation history to free up context space</td>
+<td>When context hits 70–75% full</td>
+<td>🟢 Saves — prevents quality degradation</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>Wipes the entire session context, starts fresh</td>
+<td>When switching to a completely different task</td>
+<td>🟢 Saves — don't carry old context into new work</td>
+</tr>
+<tr>
+<td><code>Shift+Tab</code></td>
+<td>Activates Plan Mode — Claude plans before acting</td>
+<td>Before any task touching &gt;3 files</td>
+<td>🟢 Saves — prevents wrong-direction work</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The rule for <code>/compact</code>:</strong>
+Run it at 70–75% context usage. Do NOT wait until 90%+.</p>
+<pre class="hljs"><code><div>At 75%: compact works well — good summary, clean continuation
+At 90%: compact is poor — too much to summarize, quality degrades
+At 95%: too late — you've already paid for all those tokens
+</div></code></pre>
+<p><strong>The rule for <code>/clear</code>:</strong>
+Use between completely unrelated tasks. Do NOT carry context from
+&quot;fix the login bug&quot; into &quot;build the export feature.&quot;
+That old context is dead weight.</p>
+<hr>
+<h3 id="%F0%9F%9A%AB-concept-8-claudeignore">🚫 CONCEPT 8: <code>.claudeignore</code></h3>
+<p><strong>What is it?</strong>
+A file (like <code>.gitignore</code>) that tells Claude to never read certain files or folders — ever.</p>
+<p><strong>Why it is the single biggest quick win:</strong>
+In a typical Node.js project:</p>
+<ul>
+<li><code>node_modules/</code> = 50,000–200,000 tokens if Claude reads it</li>
+<li><code>dist/</code>         = 20,000–50,000 tokens</li>
+<li><code>coverage/</code>     = 10,000+ tokens</li>
+<li>Log files, build outputs, cache = thousands more</li>
+</ul>
+<p>Without <code>.claudeignore</code>, Claude might read these. With it, they are permanently invisible.</p>
+<p><strong>What to always ignore:</strong></p>
+<pre class="hljs"><code><div>node_modules/        ← NEVER let Claude read this
+dist/ build/         ← Generated output, not source
+.next/ .nuxt/        ← Framework build outputs
+coverage/            ← Test coverage reports
+*.log / logs/        ← Log files
+.env / .env.*        ← NEVER — secrets live here
+prisma/migrations/   ← Generated, not hand-written
+__generated__/       ← Any auto-generated code
+.cache/              ← Cache directories
+</div></code></pre>
+<p><strong>Token impact:</strong> 🔴 HIGHEST IMPACT OF ALL — can reduce context size by 60–80% on large
+projects. Do this first, before anything else.</p>
+<hr>
+<h2 id="part-3--the-master-decision-table">PART 3 — The Master Decision Table</h2>
+<p><em>&quot;Which concept do I use and when?&quot;</em></p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Use This</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting a new project/repo</td>
+<td><code>.claudeignore</code> first</td>
+<td>Biggest token savings, zero risk</td>
+</tr>
+<tr>
+<td>Starting any feature</td>
+<td>Write a <strong>spec</strong> first</td>
+<td>Scope control prevents exploration waste</td>
+</tr>
+<tr>
+<td>Starting a Claude session</td>
+<td>Set <code>ACTIVE_SPEC=your-spec.md</code></td>
+<td>Activates hook enforcement</td>
+</tr>
+<tr>
+<td>Claude needs to know your patterns</td>
+<td><strong>Skills files</strong></td>
+<td>Replaces source code exploration</td>
+</tr>
+<tr>
+<td>Building a complete feature end-to-end</td>
+<td><strong>Workflow</strong> (6 phases)</td>
+<td>Prevents giant session cost</td>
+</tr>
+<tr>
+<td>Context hits 70–75%</td>
+<td><code>/compact</code></td>
+<td>Preserve quality, don't wait</td>
+</tr>
+<tr>
+<td>Switching to unrelated task</td>
+<td><code>/clear</code></td>
+<td>Don't carry dead context</td>
+</tr>
+<tr>
+<td>Any task touching &gt;3 files</td>
+<td><code>Shift+Tab</code> (Plan Mode)</td>
+<td>Prevents wrong-direction work</td>
+</tr>
+<tr>
+<td>Truly parallel independent large tasks</td>
+<td><strong>Agents</strong></td>
+<td>Only case where agents pay off</td>
+</tr>
+<tr>
+<td>Sequential tasks (plan → build → test)</td>
+<td><strong>Phases</strong>, not agents</td>
+<td>Agents waste 23K tokens overhead</td>
+</tr>
+<tr>
+<td>Errors after Claude writes code</td>
+<td><code>post_tool_use</code> hook</td>
+<td>Fixes inline, no new session</td>
+</tr>
+<tr>
+<td>Claude reading wrong files</td>
+<td><code>pre_tool_use</code> hook</td>
+<td>Blocks scope violations</td>
+</tr>
+<tr>
+<td>Long session with compaction</td>
+<td><code>pre_compact</code> hook</td>
+<td>Context preserved across compaction</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="part-4--what-to-avoid-the-anti-patterns">PART 4 — What To AVOID (The Anti-Patterns)</h2>
+<p>These are the things that make Claude expensive and slow. Avoid them every time.</p>
+<table>
+<thead>
+<tr>
+<th>Anti-Pattern</th>
+<th>What Happens</th>
+<th>Better Way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One giant session for everything</td>
+<td>100K+ tokens, quality drops at end</td>
+<td>6-phase pipeline</td>
+</tr>
+<tr>
+<td>No <code>.claudeignore</code></td>
+<td>Claude reads node_modules, logs, dist</td>
+<td>Add <code>.claudeignore</code> immediately</td>
+</tr>
+<tr>
+<td>No spec before coding</td>
+<td>Claude explores freely, wrong direction</td>
+<td>Write spec first, always</td>
+</tr>
+<tr>
+<td>Agents for sequential tasks</td>
+<td>23K tokens wasted overhead per agent</td>
+<td>Use phased sessions</td>
+</tr>
+<tr>
+<td><code>/compact</code> at 90%+</td>
+<td>Too late, quality already degraded</td>
+<td>Compact at 70–75%</td>
+</tr>
+<tr>
+<td>Not setting <code>ACTIVE_SPEC</code></td>
+<td>Hooks don't enforce scope</td>
+<td>Always set it at session start</td>
+</tr>
+<tr>
+<td>CLAUDE.md over 3,000 tokens</td>
+<td>Expensive to load every session</td>
+<td>Keep it tight and precise</td>
+</tr>
+<tr>
+<td>Asking Claude about patterns it should know</td>
+<td>Claude re-reads source to derive patterns</td>
+<td>Put patterns in skills files</td>
+</tr>
+<tr>
+<td>Multiple goals in one session</td>
+<td>Quality on both goals degrades</td>
+<td>One goal per session</td>
+</tr>
+<tr>
+<td>Fixing errors in a new session</td>
+<td>Full session reload cost just to fix</td>
+<td>Let <code>post_tool_use</code> hook handle it</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="part-5--full-real-world-use-case">PART 5 — Full Real-World Use Case</h2>
+<h3 id="feature-%22forgot-password%22-in-a-spec-driven-project">Feature: &quot;Forgot Password&quot; in a Spec-Driven Project</h3>
+<p>Let's walk through this entire feature using every concept correctly, step by step.</p>
+<hr>
+<h3 id="step-0--before-you-open-claude-5-minutes-zero-cost">Step 0 — Before You Open Claude (5 minutes, zero cost)</h3>
+<p>Write your spec:</p>
+<pre class="hljs"><code><div><span class="hljs-section"># Feature Spec: Forgot Password</span>
+
+<span class="hljs-section">## Goal</span>
+Users who forget their password can request a reset email. They click
+the link, enter a new password, and regain access. Tokens expire in 1 hour.
+
+<span class="hljs-section">## Files In Scope</span>
+<span class="hljs-bullet">- </span>src/auth/passwordResetService.ts         (create)
+<span class="hljs-bullet">- </span>src/routes/auth.ts                       (modify — add 2 routes)
+<span class="hljs-bullet">- </span>src/email/templates/passwordReset.html   (create)
+<span class="hljs-bullet">- </span>tests/auth/passwordReset.test.ts         (create)
+
+<span class="hljs-section">## Files Out of Scope</span>
+<span class="hljs-bullet">- </span>libs/core/          (protected — never touch)
+<span class="hljs-bullet">- </span>src/payments/       (unrelated feature)
+<span class="hljs-bullet">- </span>prisma/migrations/  (DBA handles separately)
+
+<span class="hljs-section">## Acceptance Criteria</span>
+<span class="hljs-bullet">1. </span>POST /auth/forgot-password sends email if user exists, returns 200 either way
+<span class="hljs-bullet">2. </span>Reset tokens expire after 60 minutes
+<span class="hljs-bullet">3. </span>Each token is single-use — invalidated after first use
+<span class="hljs-bullet">4. </span>POST /auth/reset-password validates token, updates password, returns 200
+<span class="hljs-bullet">5. </span>Invalid or expired tokens return 401
+
+<span class="hljs-section">## Technical Constraints</span>
+<span class="hljs-bullet">- </span>Use existing Redis client at src/db/redis.ts for token storage
+<span class="hljs-bullet">- </span>Use existing email service at src/lib/email.ts — do NOT add new packages
+<span class="hljs-bullet">- </span>Tokens: crypto.randomBytes(32).toString('hex')
+
+<span class="hljs-section">## Skill Files to Load</span>
+<span class="hljs-bullet">- </span>.claude/skills/patterns/api-endpoint.md
+<span class="hljs-bullet">- </span>.claude/skills/standards/error-handling.md
+<span class="hljs-bullet">- </span>.claude/skills/standards/security.md
+<span class="hljs-bullet">- </span>.claude/skills/standards/testing.md
+</div></code></pre>
+<p><strong>Cost so far: $0. You wrote this. No Claude involved.</strong></p>
+<hr>
+<h3 id="step-1--run-the-workflow">Step 1 — Run the Workflow</h3>
+<pre class="hljs"><code><div>ACTIVE_SPEC=specs/feature-forgot-password.md \
+python3 .claude/workflow.py --spec specs/feature-forgot-password.md
+</div></code></pre>
+<hr>
+<h3 id="phase-1--spec-parse-claude-reads-spec-%E2%86%92-outputs-tasksjson">Phase 1 — Spec Parse (Claude reads spec → outputs tasks.json)</h3>
+<p>Claude reads only the spec (2,000 tokens). Produces:</p>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"tasks"</span>: [
+    {
+      <span class="hljs-attr">"id"</span>: <span class="hljs-string">"T001"</span>,
+      <span class="hljs-attr">"description"</span>: <span class="hljs-string">"Create passwordResetService.ts with generateToken and validateToken"</span>,
+      <span class="hljs-attr">"files"</span>: [<span class="hljs-string">"src/auth/passwordResetService.ts"</span>],
+      <span class="hljs-attr">"type"</span>: <span class="hljs-string">"create"</span>
+    },
+    {
+      <span class="hljs-attr">"id"</span>: <span class="hljs-string">"T002"</span>,
+      <span class="hljs-attr">"description"</span>: <span class="hljs-string">"Add forgot-password and reset-password routes to auth.ts"</span>,
+      <span class="hljs-attr">"files"</span>: [<span class="hljs-string">"src/routes/auth.ts"</span>],
+      <span class="hljs-attr">"type"</span>: <span class="hljs-string">"modify"</span>,
+      <span class="hljs-attr">"depends_on"</span>: [<span class="hljs-string">"T001"</span>]
+    },
+    {
+      <span class="hljs-attr">"id"</span>: <span class="hljs-string">"T003"</span>,
+      <span class="hljs-attr">"description"</span>: <span class="hljs-string">"Create password reset email HTML template"</span>,
+      <span class="hljs-attr">"files"</span>: [<span class="hljs-string">"src/email/templates/passwordReset.html"</span>],
+      <span class="hljs-attr">"type"</span>: <span class="hljs-string">"create"</span>
+    },
+    {
+      <span class="hljs-attr">"id"</span>: <span class="hljs-string">"T004"</span>,
+      <span class="hljs-attr">"description"</span>: <span class="hljs-string">"Write unit + integration tests"</span>,
+      <span class="hljs-attr">"files"</span>: [<span class="hljs-string">"tests/auth/passwordReset.test.ts"</span>],
+      <span class="hljs-attr">"type"</span>: <span class="hljs-string">"test"</span>,
+      <span class="hljs-attr">"depends_on"</span>: [<span class="hljs-string">"T001"</span>, <span class="hljs-string">"T002"</span>]
+    }
+  ]
+}
+</div></code></pre>
+<p><strong>Cost: ~3,000 tokens. One spec read. Nothing else.</strong></p>
+<hr>
+<h3 id="phase-2--human-gate-you-review-zero-claude-cost">Phase 2 — Human Gate (YOU review, zero Claude cost)</h3>
+<p>You open <code>tasks.json</code>, confirm it makes sense. Tasks look right. Type <code>yes</code>.</p>
+<p><strong>Cost: $0. No Claude.</strong></p>
+<hr>
+<h3 id="phase-3--scaffold-claude-creates-empty-file-structures">Phase 3 — Scaffold (Claude creates empty file structures)</h3>
+<p>Fresh session. Loads: CLAUDE.md (2K tokens) + spec (2K tokens) + tasks.json (1K token).
+Creates empty files with correct imports and function signatures. No business logic.</p>
+<p><strong>Cost: ~8,000 tokens. Clean session. Low cost.</strong></p>
+<hr>
+<h3 id="phase-4--implement-claude-implements-t001-then-t002-then-t003">Phase 4 — Implement (Claude implements T001, then T002, then T003)</h3>
+<p><strong>This is where hooks earn their value.</strong> Let's trace Task T001:</p>
+<pre class="hljs"><code><div>Fresh session starts
+├── Loads CLAUDE.md                           → 2,000 tokens
+├── Loads api-endpoint.md skill file          → 1,500 tokens
+├── Loads error-handling.md skill file        → 1,000 tokens
+├── Reads passwordResetService.ts (scaffold)  → 500 tokens
+│
+├── Claude: &quot;I'll also read src/lib/redis.ts to understand the client&quot;
+├── pre_tool_use HOOK fires:
+│   ├── Is redis.ts in spec's Files In Scope? YES (referenced in constraints)
+│   └── APPROVED → Claude reads it           → 800 tokens
+│
+├── Claude: &quot;I'll read libs/core/cryptoUtils.ts for crypto patterns&quot;
+├── pre_tool_use HOOK fires:
+│   ├── Is libs/core/ in Files Out of Scope? YES
+│   └── BLOCKED → &quot;libs/core/ is out of scope. Use crypto.randomBytes
+│       as specified in constraints.&quot;
+│       Tokens saved: ~3,000 (never read that file)
+│
+├── Claude writes passwordResetService.ts
+├── post_tool_use HOOK fires:
+│   ├── Runs tsc + eslint on the file
+│   ├── Finds: &quot;Property 'setex' does not exist&quot; (wrong Redis method)
+│   ├── Claude sees error, fixes it NOW in this session
+│   └── Tokens spent on fix: ~400 (vs ~15,000 in a new session)
+│
+└── Session ends cleanly ✓
+</div></code></pre>
+<p><strong>Cost per task: ~8,000–12,000 tokens. Focused. Clean. Correct.</strong></p>
+<hr>
+<h3 id="phase-5--test-generation">Phase 5 — Test Generation</h3>
+<p>Fresh session. Loads CLAUDE.md + testing.md skill + spec criteria + implementation file.
+Writes tests against each of the 5 acceptance criteria.</p>
+<p><strong>Cost: ~10,000 tokens. Tests are spec-verified, not guessed.</strong></p>
+<hr>
+<h3 id="phase-6--verify">Phase 6 — Verify</h3>
+<p>Fresh session. Claude reads spec + implementation + tests. Checks each acceptance criterion:</p>
+<pre class="hljs"><code><div>✓ Criterion 1: POST /auth/forgot-password returns 200 either way — PASS
+✓ Criterion 2: Tokens expire after 60 minutes                    — PASS
+✓ Criterion 3: Single-use tokens                                 — PASS
+✓ Criterion 4: Reset route validates and updates                 — PASS
+✓ Criterion 5: Invalid tokens return 401                         — PASS
+</div></code></pre>
+<p><strong>Cost: ~5,000 tokens.</strong></p>
+<hr>
+<h3 id="total-cost-comparison">Total Cost Comparison</h3>
+<pre class="hljs"><code><div>WITHOUT framework (one big session, no hooks, no scope):
+  Exploration of codebase:              25,000 tokens
+  Re-deriving patterns from source:     15,000 tokens
+  Reading out-of-scope files:           12,000 tokens
+  Implementation with wandering:        40,000 tokens
+  Errors caught in follow-up session:   20,000 tokens
+  Context degradation overhead:         10,000 tokens
+  ──────────────────────────────────────────────────
+  TOTAL:                               ~122,000 tokens  ($1.80–$2.40)
+
+WITH framework (6 phases + hooks + skills + .claudeignore):
+  Phase 1 spec parse:                    3,000 tokens
+  Phase 3 scaffold:                      8,000 tokens
+  Phase 4 implement (3 tasks):          30,000 tokens
+  Phase 5 tests:                        10,000 tokens
+  Phase 6 verify:                        5,000 tokens
+  ──────────────────────────────────────────────────
+  TOTAL:                                ~56,000 tokens  ($0.60–$0.80)
+
+SAVING:                                 ~54% less tokens
+                                        ~60% less cost
+                                        Same or better quality
+</div></code></pre>
+<hr>
+<h2 id="part-6--the-quick-reference-card">PART 6 — The Quick Reference Card</h2>
+<p><em>Print this. Keep it next to your keyboard.</em></p>
+<pre class="hljs"><code><div>╔══════════════════════════════════════════════════════════════╗
+║  BEFORE EVERY FEATURE                                       ║
+║  1. Write the spec (Files In Scope, Criteria, Constraints)  ║
+║  2. Set ACTIVE_SPEC=your-spec.md                            ║
+║  3. Run workflow.py (or open Claude with ACTIVE_SPEC set)   ║
+╠══════════════════════════════════════════════════════════════╣
+║  DURING EVERY SESSION                                       ║
+║  • /compact at 70–75% context (NOT 90%+)                    ║
+║  • /clear between unrelated tasks                           ║
+║  • Shift+Tab (Plan Mode) before &gt;3 file changes             ║
+║  • One goal per session — never mix two features            ║
+╠══════════════════════════════════════════════════════════════╣
+║  WHAT SAVES MOST TOKENS (ranked)                            ║
+║  1. .claudeignore        (hides junk files)                 ║
+║  2. pre_tool_use hook    (blocks scope violations)          ║
+║  3. Skills files         (replaces source exploration)      ║
+║  4. CLAUDE.md            (replaces rule re-derivation)      ║
+║  5. 6-phase pipeline     (replaces giant sessions)          ║
+║  6. pre_compact hook     (preserves context)                ║
+║  7. post_tool_use hook   (fixes inline, no new sessions)    ║
+╠══════════════════════════════════════════════════════════════╣
+║  WHAT TO AVOID                                              ║
+║  ✗ Agents for sequential tasks                              ║
+║  ✗ One giant session for everything                         ║
+║  ✗ No spec before coding                                    ║
+║  ✗ /compact at 90%+ (too late)                              ║
+║  ✗ Multiple goals in one session                            ║
+║  ✗ CLAUDE.md over 3,000 tokens                              ║
+╚══════════════════════════════════════════════════════════════╝
+</div></code></pre>
+<hr>
+<h2 id="part-7--for-your-org-existing-claude-code-setup">PART 7 — For Your Org (Existing Claude Code Setup)</h2>
+<p>Since your org already has skills and workflows, you only need to add the
+<strong>4 cost-control components</strong>. Your existing skills, workflows, and processes
+stay exactly as they are. These are a cost-control layer on top — they do not
+change how Claude works, they only make it work more efficiently within the
+boundaries you define.</p>
+<h3 id="priority-order--do-in-this-order">Priority Order — Do in This Order</h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Action</th>
+<th>Time</th>
+<th>Cost Saving</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 <strong>#1</strong></td>
+<td>Add <code>.claudeignore</code> to every repo</td>
+<td>5 min/repo</td>
+<td>40–80% token reduction</td>
+</tr>
+<tr>
+<td>🔴 <strong>#2</strong></td>
+<td>Add <code>pre_tool_use.py</code> hook + register in settings.json + use <code>ACTIVE_SPEC</code> habit</td>
+<td>15 min/repo</td>
+<td>Eliminates out-of-scope reads</td>
+</tr>
+<tr>
+<td>🟡 <strong>#3</strong></td>
+<td>Add <code>pre_compact.py</code> hook + register</td>
+<td>10 min/repo</td>
+<td>Saves re-derivation after compaction</td>
+</tr>
+<tr>
+<td>🟡 <strong>#4</strong></td>
+<td>Add slim <code>CLAUDE.md</code> pointing to your org skills</td>
+<td>10 min/repo</td>
+<td>Replaces codebase exploration</td>
+</tr>
+<tr>
+<td>🟢 <strong>#5</strong></td>
+<td>Add <code>post_tool_use.py</code> hook + register</td>
+<td>10 min/repo</td>
+<td>Eliminates error-fix sessions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-to-add-hooks-to-your-existing-settingsjson">How to Add Hooks to Your Existing settings.json</h3>
+<p>Open your existing <code>.claude/settings.json</code> and add only the hooks block.
+Everything else in your existing settings stays exactly as-is:</p>
+<pre class="hljs"><code><div>{
+  // ... your existing settings stay exactly as-is ...
+
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [{
+      &quot;matcher&quot;: &quot;*&quot;,
+      &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 .claude/hooks/pre_tool_use.py&quot; }]
+    }],
+    &quot;PostToolUse&quot;: [{
+      &quot;matcher&quot;: &quot;Write|Edit|MultiEdit&quot;,
+      &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 .claude/hooks/post_tool_use.py&quot; }]
+    }],
+    &quot;PreCompact&quot;: [{
+      &quot;matcher&quot;: &quot;*&quot;,
+      &quot;hooks&quot;: [{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;python3 .claude/hooks/pre_compact.py&quot; }]
+    }]
+  }
+}
+</div></code></pre>
+<h3 id="how-to-write-a-slim-claudemd-that-points-to-your-org-skills">How to Write a Slim CLAUDE.md That Points to Your Org Skills</h3>
+<p>Do NOT copy the example CLAUDE.md. Write a minimal one that bridges Claude
+to your existing org skill files:</p>
+<pre class="hljs"><code><div><span class="hljs-section">## Org Skills Location</span>
+All coding patterns, standards, and workflows are in:
+<span class="hljs-bullet">- </span>[YOUR ORG SKILLS PATH]/patterns/
+<span class="hljs-bullet">- </span>[YOUR ORG SKILLS PATH]/standards/
+<span class="hljs-bullet">- </span>[YOUR ORG SKILLS PATH]/workflows/
+
+<span class="hljs-section">## Before Writing ANY Code</span>
+<span class="hljs-bullet">1. </span>Read the relevant skill file from [YOUR ORG SKILLS PATH]
+<span class="hljs-bullet">2. </span>Check if a similar pattern already exists in the codebase
+<span class="hljs-bullet">3. </span>If touching &gt;3 files, use Plan Mode first (Shift+Tab)
+
+<span class="hljs-section">## Forbidden Operations</span>
+<span class="hljs-bullet">- </span>NEVER use <span class="hljs-code">`any`</span> type in TypeScript
+<span class="hljs-bullet">- </span>NEVER commit secrets or credentials
+<span class="hljs-bullet">- </span>NEVER use console.log — use the org logger
+<span class="hljs-bullet">- </span>NEVER modify [YOUR PROTECTED DIRS] without explicit instruction
+
+<span class="hljs-section">## Current Spec</span>
+ACTIVE_SPEC is set in the environment — always work within its scope.
+</div></code></pre>
+<h3 id="starting-every-session-new-habit--5-seconds">Starting Every Session (New Habit — 5 Seconds)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># Old way (no scope control):</span>
+claude
+
+<span class="hljs-comment"># New way (scope enforced, hooks active):</span>
+ACTIVE_SPEC=path/to/your/existing/feature-spec.md claude
+</div></code></pre>
+<p>That one change activates the entire scope enforcement system.</p>
+<hr>
+<h2 id="part-8--glossary">PART 8 — Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Simple Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Token</strong></td>
+<td>One word (roughly). Everything Claude reads and writes costs tokens. Tokens = money.</td>
+</tr>
+<tr>
+<td><strong>Context window</strong></td>
+<td>Claude's working memory. Limited size. When full, quality drops.</td>
+</tr>
+<tr>
+<td><strong>Compaction</strong></td>
+<td>When Claude summarizes old conversation to free up context space.</td>
+</tr>
+<tr>
+<td><strong>Spec</strong></td>
+<td>The blueprint document you write before any coding starts.</td>
+</tr>
+<tr>
+<td><strong>CLAUDE.md</strong></td>
+<td>The global rules file Claude reads at every session start.</td>
+</tr>
+<tr>
+<td><strong>Skill file</strong></td>
+<td>A short reference document teaching Claude your patterns and standards.</td>
+</tr>
+<tr>
+<td><strong>Hook</strong></td>
+<td>A Python script that runs automatically at a specific moment in a session.</td>
+</tr>
+<tr>
+<td><strong>Workflow</strong></td>
+<td>The 6-phase pipeline that breaks one feature into small focused sessions.</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>A sub-Claude session spawned to do a specific sub-task. Expensive — use sparingly.</td>
+</tr>
+<tr>
+<td><strong>Scope</strong></td>
+<td>The exact set of files Claude is allowed to touch for this feature.</td>
+</tr>
+<tr>
+<td><strong>ACTIVE_SPEC</strong></td>
+<td>Environment variable telling hooks which spec to enforce scope from.</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>Slash command to summarize conversation history and free up context.</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>Slash command to wipe the session and start completely fresh.</td>
+</tr>
+<tr>
+<td><code>Shift+Tab</code></td>
+<td>Keyboard shortcut to activate Plan Mode before Claude starts working.</td>
+</tr>
+<tr>
+<td><code>.claudeignore</code></td>
+<td>File that permanently hides non-source files from Claude.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>Guide version: 1.0 — March 2026</em>
+<em>Framework: SDD (Spec-Driven Development) with Claude Code</em>
+<em>Two Laws: Best quality output. Minimum tokens and cost.</em></p>
+
+</body>
+</html>

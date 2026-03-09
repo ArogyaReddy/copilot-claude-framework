@@ -1,0 +1,68 @@
+{
+  // ════════════════════════════════════════════════════════════════
+  // VS Code Settings Snippet — Copilot Personal Framework
+  // ════════════════════════════════════════════════════════════════
+  // HOW TO USE:
+  //   1. Cmd+Shift+P → "Open User Settings (JSON)"
+  //   2. Paste the sections below into your settings.json
+  //   3. Update the file paths to match YOUR machine
+  // ════════════════════════════════════════════════════════════════
+
+  // ── Model Selection ────────────────────────────────────────────
+  // Use Claude Sonnet — best quality/cost ratio
+  "github.copilot.chat.defaultModel": "claude-sonnet-4-6",
+
+  // ── Global Personal Instructions ──────────────────────────────
+  // These load in EVERY Copilot chat — your personal CLAUDE.md equivalent.
+  // Update the paths to match where you put your skills files.
+  "github.copilot.chat.codeGeneration.instructions": [
+    {
+      "text": "You are working with a developer who has strict output format rules. Always be concise. Never repeat the question before answering. Never add 'In summary' or 'To recap' sections. Use short bullet points, not walls of prose. When showing code changes, show only the changed lines plus 3 lines of context — not the full file."
+    },
+    {
+      "text": "Before starting any task that touches more than 3 files, list ALL files you will touch and wait for approval. State your plan as: TASK: [what], FILES: [list], APPROACH: [how]. When done, say only: DONE: [one line summary]."
+    },
+    {
+      "text": "When something goes wrong, use exactly this format — PROBLEM: [one sentence]. CAUSE: [one sentence]. FIX: [exact solution]. Nothing more."
+    },
+    {
+      "text": "Never install packages without explicit user approval. Never use git push. Never delete files. Never use `any` in TypeScript — use `unknown` and narrow it. Never use console.log — use the project logger."
+    },
+    {
+      "file": "~/.copilot-skills/my-output-format.md"
+    },
+    {
+      "file": "~/.copilot-skills/my-code-style.md"
+    }
+  ],
+
+  // ── Test Generation Instructions ──────────────────────────────
+  "github.copilot.chat.testGeneration.instructions": [
+    {
+      "text": "Tests must follow Arrange/Act/Assert pattern. Use describe blocks with nested it() blocks. Test the happy path + minimum 2 error cases per function. Mock external dependencies (Redis, DB, APIs) at the module level. Test files mirror source structure: src/auth/token.ts → tests/auth/token.test.ts"
+    }
+  ],
+
+  // ── Code Review Instructions ───────────────────────────────────
+  "github.copilot.chat.reviewSelection.instructions": [
+    {
+      "text": "Review for: 1) Security vulnerabilities, 2) Unhandled errors, 3) TypeScript type safety, 4) Missing test coverage. Format findings as a numbered list. Flag critical issues with ⚠. Do not comment on style unless it is a maintainability issue."
+    }
+  ],
+
+  // ── Commit Message Instructions ────────────────────────────────
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Commit messages must be: type(scope): description. Types: feat, fix, chore, test, refactor, docs. Max 72 chars on first line. Add body only if the why is not obvious. No period at end."
+    }
+  ],
+
+  // ── Editor Behavior ────────────────────────────────────────────
+  // Inline suggestions — keeps them focused and relevant
+  "github.copilot.editor.enableAutoCompletions": true,
+  "github.copilot.renameSuggestions.triggerAutomatically": true,
+
+  // ── Chat Panel Settings ────────────────────────────────────────
+  // Open chat in a panel, not an overlay — easier to keep context
+  "github.copilot.chat.localeOverride": "en"
+}

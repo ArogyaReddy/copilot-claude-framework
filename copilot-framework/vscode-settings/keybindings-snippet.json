@@ -1,0 +1,51 @@
+[
+  // ════════════════════════════════════════════════════════════════
+  // VS Code Keybindings Snippet — Copilot Productivity
+  // ════════════════════════════════════════════════════════════════
+  // HOW TO USE:
+  //   Cmd+Shift+P → "Open Keyboard Shortcuts (JSON)"
+  //   Paste the entries below into your keybindings.json
+  // ════════════════════════════════════════════════════════════════
+
+  // Open Copilot Chat panel quickly
+  {
+    "key": "cmd+shift+c",
+    "command": "workbench.panel.chat.view.copilot.focus",
+    "when": "!terminalFocus"
+  },
+
+  // Accept inline suggestion with Tab (already default — here for reference)
+  {
+    "key": "tab",
+    "command": "editor.action.inlineSuggest.commit",
+    "when": "inlineSuggestionHolds && !editorReadonly"
+  },
+
+  // Dismiss inline suggestion
+  {
+    "key": "escape",
+    "command": "editor.action.inlineSuggest.hide",
+    "when": "inlineSuggestionHolds"
+  },
+
+  // Ask Copilot to explain selected code (highlight code, then use this)
+  {
+    "key": "cmd+shift+e",
+    "command": "github.copilot.chat.explainThis",
+    "when": "editorTextFocus"
+  },
+
+  // Ask Copilot to fix selected code
+  {
+    "key": "cmd+shift+f",
+    "command": "github.copilot.chat.fixThis",
+    "when": "editorTextFocus"
+  },
+
+  // Open a new Copilot chat (clean slate)
+  {
+    "key": "cmd+shift+n",
+    "command": "workbench.action.chat.newChat",
+    "when": "chatIsVisible"
+  }
+]
